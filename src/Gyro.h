@@ -6,9 +6,9 @@
 
 
 extern Adafruit_BNO055 gyro;
-extern int x;
-extern int y;
-extern int starster_x;
+static int x;
+static int y;
+static int starter_x;
 
 
  extern int getX();
