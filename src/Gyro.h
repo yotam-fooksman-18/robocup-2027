@@ -15,4 +15,4 @@ static int starter_x;
   extern int getY();
   extern int convert(int data);
   extern void changeX(int newx);
- extern  bool check_ot();
+bool check_ot();

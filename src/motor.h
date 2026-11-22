@@ -7,6 +7,7 @@ class Motor{
     void move(int in1, bool in2);
     void move_int(int speed);
     void stop();
+    void hard_stop();
     const int IN1pin;
     const int IN2pin;
     const int offset;

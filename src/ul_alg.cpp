@@ -62,8 +62,7 @@ x = court_width - measures[1] - ul_sensors_distance/2;
   y -= sensors_offset_y;
 
   cord result = {x, y};
-  return result;
-
+  return result ;
 }
 
 extern int change_dimentions(int num){

@@ -32,6 +32,6 @@ void setup(){
 
 }
 void loop(){
-Serial.println(court_width);
+
 }
 

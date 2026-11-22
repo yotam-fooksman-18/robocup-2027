@@ -16,3 +16,10 @@ if (speed>0){
         move(0,speed);
 }
 }
+void Motor::stop(){
+    move(0,0);
+}
+void Motor::hard_stop(){
+  analogWrite(IN1pin,100);
+analogWrite(IN2pin,100);
+}
