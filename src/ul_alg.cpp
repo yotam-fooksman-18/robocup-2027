@@ -5,31 +5,27 @@
 int court_width = 1200;
 int court_length = 2000;
 int goal_distance = 1950;
-void init_ultrasonic(sensor ul_sensor){
-  pinMode(ul_sensor.tx,OUTPUT);
-  pinMode(ul_sensor.rx,INPUT);
-}   
+
+void begin_ultrasonic(){
+for (int i=0;i<4;i++){
+ul_sensors[i].us.begin(9600);
+}
+}
 int measure_distance(sensor ul_sensor){
-  SoftwareSerial US100(ul_sensor.rx, ul_sensor.tx);
-  US100.begin(9600);
-  US100.listen();
+  while (ul_sensor.us.available()) ul_sensor.us.read();   // flush
 
-  while (US100.available() > 0) {
-    US100.read();
+  ul_sensor.us.write(0x55);
+
+  unsigned long t0 = millis();
+  while (ul_sensor.us.available() < 2) {
+    if (millis() - t0 > 100) return -1;
   }
 
-  US100.write(0x55);
-
-  unsigned long start_time = millis();
-  while (millis() - start_time < 100) {
-    if (US100.available() >= 2) {
-      byte high_byte = US100.read();
-      byte low_byte = US100.read();
-      return (high_byte << 8) | low_byte;
-    }
-  }
-
-  return -1;
+  int hi = ul_sensor.us.read();
+  int lo = ul_sensor.us.read();
+  int d = hi * 256 + lo;
+  if (d < 0 || d > 4000) return -1;
+  return d;
 }
 cord send_cord(int oldX, int oldY){
   for (int i=0;i<4;i++){
