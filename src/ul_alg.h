@@ -1,6 +1,6 @@
 #pragma once
 #include<Arduino.h>
-#include<connections.h>
+#include"connections.h"
 struct sensor{
     int tx;
     int rx;
@@ -16,4 +16,6 @@ void init_ultrasonic(sensor ul_sensor);
 extern int measures[4];
 int measure_distance(sensor ul_sensor);
 cord send_cord(int oldX, int oldY);
+cord goal_cords= {court_width/2,100};
+
 extern int change_dimentions(int num);

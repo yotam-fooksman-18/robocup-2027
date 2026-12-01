@@ -119,7 +119,16 @@ void calibrate_gyro(){
   Serial.println("Calibrating gyro...");
   changeX(getX());
 }
-
+void switch_goals(){
+  Serial.println("Switching goals...");
+  // change_goals();
+}
+void ball_values(){
+  Serial.println("Ball values...");
+while (digitalRead(PIN_SW)){
+  
+}
+}
 void change_ul_distance(){
  menu_number = 2;
  update_screen();

@@ -32,7 +32,19 @@ if(ball_dist<200){
 if (ball_angle< -160 || ball_angle>160){drive_to_angle(0,robot_cord,ball_dist/2,0);}
         else{drive_to_angle(180,robot_cord,master_speed,0);}
     }else{
-        drive_to_angle(ball_angle,robot_cord,master_speed/2,0);
+        drive_to_angle(ball_angle,robot_cord,master_speed,0);
     }
 }
 }
+void drive_to_gate( cord robot_cord){
+    float angle = atan2(goal_cords.y-robot_cord.y,goal_cords.x-robot_cord.x)*180/PI;
+    float distx = goal_cords.x-robot_cord.x;
+    float disty = goal_cords.y-robot_cord.y;
+    float dist = sqrt(distx*distx+disty*disty);
+    if (dist>200){
+        float turn = (angle-getX())/180*master_speed;
+        drive_to_angle(angle,robot_cord,master_speed,turn);
+    }else{
+        drive_to_angle(angle,robot_cord,master_speed,0);
+    }
+

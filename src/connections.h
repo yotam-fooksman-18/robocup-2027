@@ -1,5 +1,6 @@
 #pragma once
 #include<Arduino.h>
+
 #define SDA0p  18
 #define SCL0p  19
 #define SDA1p  17
@@ -41,3 +42,4 @@ constexpr int8_t table[16] = {
    0,  1, -1,  0
 };
 extern int master_speed=200;
+
