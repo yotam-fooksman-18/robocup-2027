@@ -56,7 +56,11 @@ x = court_width - measures[1] - ul_sensors_distance/2;
 }
   x -= sensors_offset_x;
   y -= sensors_offset_y;
+  if(x<0 || y<0 || x>court_width || y>court_length){
+    return {-1,-1};
+  }
 
+if (x<court_width/2)
   cord result = {x, y};
   return result ;
 }

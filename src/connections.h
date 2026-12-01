@@ -40,5 +40,4 @@ constexpr int8_t table[16] = {
   -1,  0,  0,  1,
    0,  1, -1,  0
 };
-
-
+extern int master_speed=200;

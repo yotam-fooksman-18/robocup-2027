@@ -1,4 +1,38 @@
-#include<Arduino.h>
-#include"connections.h"
-#include"ul_alg.h"
-#include"Gyro.h"
+#include <Arduino.h>
+#include "motor.h"
+#include "Gyro.h"
+#include "ul_alg.h"
+#include "connections.h"
+#include "find_ball.h"
+#include "screen_manage.h"
+#include "line_manage.h"
+void drive_to_angle(int angle, cord robot_cord,int speed,int turn){
+    int  wheelAngle [4]= {-135, -45, 45, 135};
+  int out[4];
+  int maxVal = 255;
+      for (int i = 0; i < 4; i++) {
+    out[i] = speed * cos((angle - wheelAngle[i]) * DEG_TO_RAD) + turn;
+    if (fabs(out[i]) > maxVal) maxVal = fabs(out[i]);
+  }
+  mBL.move_int(out[0]);
+    mFL.move_int(out[1]);
+    mFR.move_int(out[2]);
+    mBR.move_int(out[3]);
+
+}
+void drive_to_ball(int ball_dist, int ball_angle, cord robot_cord){
+if(ball_dist<200){
+    if(abs(ball_angle)<135){
+        drive_to_angle(180,robot_cord,master_speed,0);
+    }else if (abs(ball_angle)>135){
+        drive_to_angle(ball_angle*abs(ball_angle)*135,robot_cord,master_speed,0);
+    }
+    if (abs(ball_angle)>90){
+  
+if (ball_angle< -160 || ball_angle>160){drive_to_angle(0,robot_cord,ball_dist/2,0);}
+        else{drive_to_angle(180,robot_cord,master_speed,0);}
+    }else{
+        drive_to_angle(ball_angle,robot_cord,master_speed/2,0);
+    }
+}
+}

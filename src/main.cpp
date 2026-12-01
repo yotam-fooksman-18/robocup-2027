@@ -13,10 +13,10 @@
 
 
 
- Motor mFR(49,50,0);
- Motor mFL(51,52,0);
-  Motor mBR(53,54,0);
-   Motor mBL(55,56,0);
+ extern Motor mFR(49,50,0);
+ extern Motor mFL(51,52,0);
+ extern Motor mBR(53,54,0);
+ extern Motor mBL(55,56,0);
 
 
 void setup(){
