@@ -13,11 +13,12 @@ int8_t TRANSITIONS_PER_CLICK = 4;
 volatile int32_t count = 0;
 volatile int8_t  sub = 0;
 volatile uint8_t prev = 0;
-option options[4] = {
+option options[5] = {
   {"calibrate gyro",     1, calibrate_gyro},
   {"switch goals",       2, switch_goals},
   {"ball values",        3, ball_values},
-  {"Change ul distance", 4, change_ul_distance}
+  {"Change ul distance", 4, change_ul_distance},
+  {"change mode", 5, change_mode}
 };
 
 option ul_options[4] = {
@@ -82,11 +83,11 @@ void update_screen(){
   switch(menu_number){
     case 1:
       options = options;
-      size = 4;
+      size = 5;// important for changing the menu size when switching between menus
       break;
     case 2:
       options = ul_options;
-      size = 3;
+      size = 4; // important for changing the menu size when switching between menus
       break;
   }
   display_menu(options,size);
@@ -115,6 +116,13 @@ void update_screen(){
     options[selectedOption].action();
   }
 }
+
+
+
+
+
+
+
 void calibrate_gyro(){
   Serial.println("Calibrating gyro...");
   changeX(getX());
@@ -149,5 +157,17 @@ void set_ul(int num){
       goal_distance = measures[1];
       break;
   }
+
+}
+void change_mode(){
+  strike_mode = !strike_mode;
+  Serial.print("Strike mode: ");
+  Serial.println(strike_mode ? "ON" : "OFF");
+  display.clearBuffer();
+  display.setCursor(64, 64);
+  display.print("Strike mode: ");
+  display.print(strike_mode ? "ON" : "OFF");
+  delay(1000); 
+  display_menu(options, 5);
 
 }

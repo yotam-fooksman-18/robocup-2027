@@ -42,4 +42,4 @@ constexpr int8_t table[16] = {
    0,  1, -1,  0
 };
 extern int master_speed=200;
-
+extern bool strike_mode =false;

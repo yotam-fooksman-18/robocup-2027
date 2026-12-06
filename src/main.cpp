@@ -18,6 +18,7 @@
  extern Motor mBR(53,54,0);
  extern Motor mBL(55,56,0);
 
+bool catch_ball = false;
 
 void setup(){
   Serial.begin(115200);
