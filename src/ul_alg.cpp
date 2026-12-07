@@ -5,7 +5,8 @@
 int court_width = 1200;
 int court_length = 2000;
 int goal_distance = 1950;
-
+sensor ul_sensors[4] = {{DST0,DSR0,Serial1},{DST1,DSR1,Serial2},{DST2,DSR2,Serial3},{DST3,DSR3,Serial4}};
+cord goal_cords= {court_width/2,100};
 void begin_ultrasonic(){
 for (int i=0;i<4;i++){
 ul_sensors[i].us.begin(9600);

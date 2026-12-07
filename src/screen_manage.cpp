@@ -90,6 +90,8 @@ void update_screen(){
       options = ul_options;
       size = 4; // important for changing the menu size when switching between menus
       break;
+  default:
+  return;
   }
   display_menu(options,size);
   static int32_t lastCount = 0;
