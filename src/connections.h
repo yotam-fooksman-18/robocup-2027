@@ -43,3 +43,7 @@ constexpr int8_t table[16] = {
 };
 extern int master_speed=200;
 extern bool strike_mode =false;
+struct ball_pos{
+    int distance;
+    int angle;
+};

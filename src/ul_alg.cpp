@@ -32,6 +32,7 @@ cord send_cord(int oldX, int oldY){
     measures[i]=measure_distance(ul_sensors[i]);
   }
   int x,y;
+
 if(oldX>0 && oldY>0){
   if (measures[0] == -1 || measures[1] == -1 || measures[2] == -1 || measures[3] == -1){return { -1, -1 };}
 
@@ -54,6 +55,7 @@ else{
 x = court_width - measures[1] - ul_sensors_distance/2;
   y = court_length - measures[2] - ul_sensors_distance/2;
 }
+
   x -= sensors_offset_x;
   y -= sensors_offset_y;
   if(x<0 || y<0 || x>court_width || y>court_length){

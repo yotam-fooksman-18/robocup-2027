@@ -9,5 +9,6 @@
 #include "line_manage.h"
 void drive_to_ball(int ball_dist, int ball_angle, cord robot_cord);
 void drive_to_angle(int angle, cord robot_cord);
+void drive_to_gate( cord robot_cord);
   
 

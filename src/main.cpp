@@ -10,6 +10,8 @@
 #include "connections.h"
 #include "screen_manage.h"
 #include "ul_alg.h"
+#include "driving_alg.h"
+#include "find_ball.h"
 
 
 
@@ -19,7 +21,7 @@
  extern Motor mBL(55,56,0);
 
 bool catch_ball = false;
-
+cord old_cord = {-1,-1};
 void setup(){
   Serial.begin(115200);
   Wire1.setSDA(17);
@@ -33,7 +35,23 @@ void setup(){
 
 }
 void loop(){
-  
+  update_screen();
+ ball_pos ball = find_ball();
+ cord current_cord = send_cord(old_cord.x,old_cord.y);
+  if (ball.distance<20 && abs(ball.angle)<10){
+    catch_ball = true;
+    strike_mode = true;
+  }else catch_ball = false;
+//פה יש חישוב של תקשורת בין הרובוטים
+if (!strike_mode) drive_to_gate(send_cord());
 
+
+
+
+
+
+
+
+old_cord = current_cord;
 }
 
