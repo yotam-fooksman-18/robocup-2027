@@ -4,7 +4,7 @@ class Motor{
 
     public:
     Motor(const int IN1p,const int IN2Np, int offs);
-    void move(int in1, bool in2);
+    void move(int in1,int  in2);
     void move_int(int speed);
     void stop();
     void hard_stop();

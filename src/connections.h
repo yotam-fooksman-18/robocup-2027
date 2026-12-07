@@ -21,14 +21,14 @@
 #define CDIRQ 22
 #define CDCE 3
 #define CDCSN 2
-#define M1A 6
-#define M1B 37
-#define M2A 7
-#define M2B 10
-#define M3A 8
-#define M3B 4
-#define M4A 9
-#define M4B 28
+#define M1A 49
+#define M1B 50
+#define M2A 51
+#define M2B 52
+#define M3A 53
+#define M3B 54
+#define M4A 55
+#define M4B 56
 extern int court_width ;
 extern int court_length ;
 extern int goal_distance ;
@@ -41,8 +41,8 @@ constexpr int8_t table[16] = {
   -1,  0,  0,  1,
    0,  1, -1,  0
 };
-extern int master_speed=200;
-extern bool strike_mode =false;
+extern int master_speed;
+extern bool strike_mode ;
 struct ball_pos{
     int distance;
     int angle;

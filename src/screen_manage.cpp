@@ -28,7 +28,7 @@ option ul_options[4] = {
   {"set goal dist", 3, []{ set_ul(2); }},
   {"back",          4, back}
 };
- U8G2_SSD1327_WS_128X128_1_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
+ extern U8G2_SSD1327_WS_128X128_1_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
 void init_screen() {
  
 
@@ -50,7 +50,7 @@ void init_screen() {
   do {
     display.setFont(u8g2_font_6x12_tr);
     display.drawFrame(0, 0, 128, 128);   // border shows if the whole area is visible
-    display.drawStr(10, 20, "Hello Yotam!");
+    display.drawStr(10, 20, "Done setup!");
   } while (display.nextPage());
 }
 void display_menu(option optionsP[],int size){
@@ -111,7 +111,7 @@ void update_screen(){
     lastPressed = pressed;
     delay(20);   // crude debounce
   }
-  int selectedOption = c % size;
+  int selectedOption = abs(c) % size;
   display.drawDisc(108,selectedOption , 20);       
   if (pressed) {
     options[selectedOption].action();

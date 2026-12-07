@@ -1,7 +1,7 @@
 #include"motor.h"
 #include <Arduino.h>
-Motor::Motor(const int IN1p,const int IN2p, int offs) : IN1pin(IN1p),IN2pin(IN1p),offset(offs){};
-void Motor::move(int in1,bool in2){
+Motor::Motor(const int IN1p,const int IN2p, int offs) : IN1pin(IN1p),IN2pin(IN2p),offset(offs){};
+void Motor::move(int in1,int in2){
 if(in1!= 0 && in2!=0){
     Serial.println("Error - motor double HIGH");
     return;

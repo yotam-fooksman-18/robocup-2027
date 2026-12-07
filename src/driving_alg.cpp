@@ -34,6 +34,10 @@ if (ball_angle< -160 || ball_angle>160){drive_to_angle(0,robot_cord,ball_dist/2,
     }else{
         drive_to_angle(ball_angle,robot_cord,master_speed,0);
     }
+}else{
+
+        drive_to_angle(-1*ball_angle,robot_cord,master_speed,0);
+
 }
 }
 void drive_to_gate( cord robot_cord){

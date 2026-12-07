@@ -32,6 +32,9 @@ void setup(){
    for (int i =49;i<57;i++){
     pinMode(i,OUTPUT);
    }
+begin_ultrasonic();
+    init_screen();
+encoder_begin();
 
 }
 void loop(){
@@ -42,11 +45,12 @@ void loop(){
   if (ball.distance<20 && abs(ball.angle)<10){
     catch_ball = true;
     strike_mode = true;
+    //דריבלר
   }else catch_ball = false;
 //פה יש חישוב של תקשורת בין הרובוטים
-if (!strike_mode) drive_to_gate(send_cord(old_cord.x,old_cord.y));
-else if (!catch_ball) drive_to_ball(ball.distance,ball.angle,send_cord(old_cord.x,old_cord.y));
-else //הבקעה
+if (!strike_mode) drive_to_gate(current_cord);
+else if (!catch_ball) drive_to_ball(ball.distance,ball.angle,current_cord);
+else ;//הבקעה וקיקר;-
 //פונקציות מצפן
 
 

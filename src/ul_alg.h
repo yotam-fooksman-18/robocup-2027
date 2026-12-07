@@ -12,7 +12,7 @@ struct cord{
 };
 sensor ul_sensors[4] = {{DST0,DSR0,Serial1},{DST1,DSR1,Serial2},{DST2,DSR2,Serial3},{DST3,DSR3,Serial4}};
 
-void init_ultrasonic(sensor ul_sensor);
+void begin_ultrasonic();
 extern int measures[4];
 int measure_distance(sensor ul_sensor);
 cord send_cord(int oldX, int oldY);
