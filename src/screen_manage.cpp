@@ -5,6 +5,7 @@
 #include "ul_alg.h"
 #include"screen_manage.h"
 #include"Gyro.h"
+#include "find_ball.h"
 int menu_number = 1;
  uint8_t PIN_A  = 26;
  uint8_t PIN_B  = 27;
@@ -133,8 +134,13 @@ void switch_goals(){
 }
 void ball_values(){
   Serial.println("Ball values...");
-while (digitalRead(PIN_SW)){
-  
+while (digitalRead(PIN_SW)){\
+   display.clearBuffer();
+  display.setCursor(0,0);
+  display.print("dist: ");
+  display.println(ball.distance);
+display.print("angle: "); 
+  display.println(ball.angle);
 }
 }
 void change_ul_distance(){

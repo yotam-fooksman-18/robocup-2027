@@ -47,3 +47,4 @@ struct ball_pos{
     int distance;
     int angle;
 };
+extern ball_pos ball;
