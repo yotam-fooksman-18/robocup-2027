@@ -14,10 +14,10 @@ void drive_to_angle(int angle, cord robot_cord,int speed,int turn){
     out[i] = speed * cos((angle - wheelAngle[i]) * DEG_TO_RAD) + turn;
     if (fabs(out[i]) > maxVal) maxVal = fabs(out[i]);
   }
-  mBL.move_int(out[0]);
-    mFL.move_int(out[1]);
-    mFR.move_int(out[2]);
-    mBR.move_int(out[3]);
+  mBL.move_int(out[0]*255/maxVal);
+    mFL.move_int(out[1]*255/maxVal);
+    mFR.move_int(out[2]*255/maxVal);
+    mBR.move_int(out[3]*255/maxVal);
 
 }
 void drive_to_ball(int ball_dist, int ball_angle, cord robot_cord){

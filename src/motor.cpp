@@ -11,9 +11,9 @@ analogWrite(IN2pin,in2);
 }
 void Motor::move_int(int speed){
 if (speed>0){
-    move(speed,0);
+    move(abs(speed),0);
 }else{
-        move(0,speed);
+        move(0,abs(speed));
 }
 }
 void Motor::stop(){

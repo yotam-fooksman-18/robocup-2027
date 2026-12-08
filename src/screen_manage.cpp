@@ -14,7 +14,7 @@ int8_t TRANSITIONS_PER_CLICK = 4;
 volatile int32_t count = 0;
 volatile int8_t  sub = 0;
 volatile uint8_t prev = 0;
-option options[5] = {
+option main_options[5] = {
   {"calibrate gyro",     1, calibrate_gyro},
   {"switch goals",       2, switch_goals},
   {"ball values",        3, ball_values},
@@ -83,7 +83,7 @@ void update_screen(){
   option *options;
   switch(menu_number){
     case 1:
-      options = options;
+      options = main_options;
       size = 5;// important for changing the menu size when switching between menus
       break;
     case 2:
@@ -93,6 +93,8 @@ void update_screen(){
   default:
   return;
   }
+    display.firstPage();
+    do{
   display_menu(options,size);
   static int32_t lastCount = 0;
   static bool lastPressed = false;
@@ -114,10 +116,15 @@ void update_screen(){
     delay(20);   // crude debounce
   }
   int selectedOption = abs(c) % size;
-  display.drawDisc(108,selectedOption , 20);       
+        display.drawDisc(108,selectedOption , 20);   
+
   if (pressed) {
     options[selectedOption].action();
+    delay(100);
   }
+        
+}
+   while (display.nextPage());
 }
 
 
@@ -135,6 +142,7 @@ void switch_goals(){
   // change_goals();
 }
 void ball_values(){
+display.firstPage();
   Serial.println("Ball values...");
 while (digitalRead(PIN_SW)){\
    display.clearBuffer();
@@ -143,6 +151,7 @@ while (digitalRead(PIN_SW)){\
   display.println(ball.distance);
 display.print("angle: "); 
   display.println(ball.angle);
+     while (display.nextPage());
 }
 }
 void change_ul_distance(){
@@ -168,6 +177,8 @@ void set_ul(int num){
 
 }
 void change_mode(){
+  display.firstPage();
+  do{
   strike_mode = !strike_mode;
   Serial.print("Strike mode: ");
   Serial.println(strike_mode ? "ON" : "OFF");
@@ -175,7 +186,13 @@ void change_mode(){
   display.setCursor(64, 64);
   display.print("Strike mode: ");
   display.print(strike_mode ? "ON" : "OFF");
+  }
+     while (display.nextPage());
   delay(1000); 
-  display_menu(options, 5);
+  display_menu(main_options, 5);
 
+}
+void back(){
+  menu_number = 1;
+  update_screen();
 }

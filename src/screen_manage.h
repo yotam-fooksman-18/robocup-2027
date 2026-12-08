@@ -23,6 +23,6 @@ void ball_values();
 void switch_goals();
 void change_mode();
 extern int menu_number;
-extern option options[5];
+extern option main_options[5];
 extern option ul_options[4];
 extern int measures[4];
