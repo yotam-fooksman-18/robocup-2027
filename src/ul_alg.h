@@ -16,6 +16,6 @@ void begin_ultrasonic();
 extern int measures[4];
 int measure_distance(sensor ul_sensor);
 cord send_cord(int oldX, int oldY);
-
+extern cord goal_cords;
 
  int change_dimentions(int num);

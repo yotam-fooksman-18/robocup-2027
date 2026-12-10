@@ -54,7 +54,6 @@ void init_screen() {
   } while (display.nextPage());
 }
 void display_menu(option optionsP[],int size){
-display.clearBuffer();
 for(int i = 0; i < size; i++){
     display.setCursor(0, 0); 
     display.drawStr(0, 12*i, optionsP[i].name);
@@ -93,9 +92,8 @@ void update_screen(){
   default:
   return;
   }
-    display.firstPage();
-    do{
-  display_menu(options,size);
+int row_width = 128/size;
+
   static int32_t lastCount = 0;
   static bool lastPressed = false;
 
@@ -104,7 +102,7 @@ void update_screen(){
   interrupts();
 
   bool pressed = (digitalRead(PIN_SW) == LOW);
-
+ bool just_pressed = pressed && !lastPressed;
   if (c != lastCount) {
     Serial.print(F("Count: "));
     Serial.println(c);
@@ -113,18 +111,17 @@ void update_screen(){
   if (pressed != lastPressed) {
     Serial.println(pressed ? F("Button pressed") : F("Button released"));
     lastPressed = pressed;
-    delay(20);   // crude debounce
+    delay(10);   // crude debounce
   }
-  int selectedOption = abs(c) % size;
-        display.drawDisc(108,selectedOption , 20);   
-
-  if (pressed) {
+  int selectedOption = c % (size * (c >= 0 ? 1 : -1));
+    display.firstPage();
+    do{
+  display_menu(options,size);
+          display.drawDisc(128-row_width,selectedOption * row_width + row_width / 2, row_width / 2, U8G2_DRAW_ALL);   
+       }   while (display.nextPage());
+  if (just_pressed) {
     options[selectedOption].action();
-    delay(100);
   }
-        
-}
-   while (display.nextPage());
 }
 
 
@@ -142,21 +139,25 @@ void switch_goals(){
   // change_goals();
 }
 void ball_values(){
-display.firstPage();
+
   Serial.println("Ball values...");
-while (digitalRead(PIN_SW)){\
+while (!digitalRead(PIN_SW)){
+  display.firstPage();
+do{
+  ball = find_ball();
    display.clearBuffer();
   display.setCursor(0,0);
   display.print("dist: ");
   display.println(ball.distance);
 display.print("angle: "); 
   display.println(ball.angle);
-     while (display.nextPage());
+}     while (display.nextPage());
 }
+
 }
 void change_ul_distance(){
  menu_number = 2;
- update_screen();
+
 }
 void set_ul(int num){
 
@@ -178,21 +179,22 @@ void set_ul(int num){
 }
 void change_mode(){
   display.firstPage();
-  do{
+
   strike_mode = !strike_mode;
   Serial.print("Strike mode: ");
   Serial.println(strike_mode ? "ON" : "OFF");
   display.clearBuffer();
-  display.setCursor(64, 64);
+    do{
+  display.setCursor(0, 64);
   display.print("Strike mode: ");
   display.print(strike_mode ? "ON" : "OFF");
   }
      while (display.nextPage());
-  delay(1000); 
-  display_menu(main_options, 5);
+  delay(500); 
+menu_number = 1;
 
 }
 void back(){
   menu_number = 1;
-  update_screen();
+
 }

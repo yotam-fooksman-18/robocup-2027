@@ -2,9 +2,7 @@
 #include<connections.h>
 #include<ul_alg.h>
 #include<SoftwareSerial.h>
-int court_width = 1200;
-int court_length = 2000;
-int goal_distance = 1950;
+
 sensor ul_sensors[4] = {{DST0,DSR0,Serial1},{DST1,DSR1,Serial2},{DST2,DSR2,Serial3},{DST3,DSR3,Serial4}};
 cord goal_cords= {court_width/2,100};
 int measures[4] = {0,0,0,0};
@@ -38,28 +36,39 @@ cord send_cord(int oldX, int oldY){
 if(oldX>0 && oldY>0){
   if (measures[0] == -1 || measures[1] == -1 || measures[2] == -1 || measures[3] == -1){return { -1, -1 };}
 
-  if (not(abs(oldX - ul_sensors_distance/2 -measures[1])> 30)){
-    x = court_width - measures[1] - ul_sensors_distance/2;
-  }else if(not(abs(oldX - ul_sensors_distance/2 -measures[3])> 30)){
-    x = measures[3] + ul_sensors_distance/2;
-  }else{
-    x=oldX;
-  }
-  if(not(abs(oldY - ul_sensors_distance/2 -measures[2])> 30)){
-    y = court_length - measures[2] - ul_sensors_distance/2;
-  }else if(not(abs(oldY - ul_sensors_distance/2 -measures[0])> 30)){
-    y = measures[0] + ul_sensors_distance/2;  
-  }
-else{
-    y=oldY;
-  }
-}else{
-x = court_width - measures[1] - ul_sensors_distance/2;
-  y = court_length - measures[2] - ul_sensors_distance/2;
-}
+  int leftx = measures[3] + ul_sensors_distance/2;
+  int rightx = court_width - (measures[1] + ul_sensors_distance/2);
 
+  if (abs(leftx - rightx) > 50) {
+  if (abs(leftx - oldX)<abs(rightx - oldX)){
+    x = leftx;
+  }else{
+    x = rightx;
+  }}
+  else{
+    x = (leftx + rightx) / 2;
+  }
+
+  int bottomy = measures[2] - ul_sensors_distance/2;
+  int topy;
+  if (x> 400&& x<800){
+    //the rbot is in front od the goal
+ topy =  goal_distance -(measures[0] + ul_sensors_distance/2);
+  }else {
+  topy =  court_length - (measures[0] + ul_sensors_distance/2);
+  }
+  if (abs(topy - bottomy) > 50) {
+  if (abs(topy - oldY)<abs(bottomy - oldY)){
+    y = topy; 
+  }else{
+    y = bottomy;
+  }}
+  else{
+    y = (topy + bottomy) / 2;
+  }
   x -= sensors_offset_x;
   y -= sensors_offset_y;
+}
   if(x<0 || y<0 || x>court_width || y>court_length){
     return {-1,-1};
   }

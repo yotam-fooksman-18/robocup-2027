@@ -22,25 +22,33 @@ void drive_to_angle(int angle, cord robot_cord,int speed,int turn){
 }
 void drive_to_ball(int ball_dist, int ball_angle, cord robot_cord){
 if(ball_dist<200){
-    if(abs(ball_angle)<135){
+    if(abs(ball_angle)<=135){
         drive_to_angle(180,robot_cord,master_speed,0);
-    }else if (abs(ball_angle)>135){
-        drive_to_angle(ball_angle*abs(ball_angle)*135,robot_cord,master_speed,0);
-    }
+    }else if (abs(ball_angle >80)){
+        drive_to_angle(-1*(ball_angle/abs(ball_angle)*135),robot_cord,master_speed,0);
+    }else if (abs(ball_angle)<45){
+        drive_to_angle(ball_angle,robot_cord,master_speed,0);
+}else{
+    drive_to_angle(ball_angle+(ball_angle>=0 ? 1 : -1)*15 ,robot_cord,master_speed,0);
+}}
+ else{
     if (abs(ball_angle)>90){
   
-if (ball_angle< -160 || ball_angle>160){drive_to_angle(0,robot_cord,ball_dist/2,0);}
-        else{drive_to_angle(180,robot_cord,master_speed,0);}
+if (ball_angle< -160 || ball_angle>160){drive_to_angle(135*(ball_angle>=0 ? 1 : -1),robot_cord,ball_dist/2,0);}
+        else{drive_to_angle(ball_angle+(ball_angle>=0 ? 1 : -1)*15 ,robot_cord,master_speed,0);}
     }else{
         drive_to_angle(ball_angle,robot_cord,master_speed,0);
+  
     }
-}else{
 
-        drive_to_angle(-1*ball_angle,robot_cord,master_speed,0);
 
 }
+//this alg is not grate for when the ball is behind the robot 
 }
 void drive_to_gate( cord robot_cord){
+    if (robot_cord.x == -1 || robot_cord.y == -1){
+        return;
+    }
     float angle = atan2(goal_cords.y-robot_cord.y,goal_cords.x-robot_cord.x)*180/PI;
     float distx = goal_cords.x-robot_cord.x;
     float disty = goal_cords.y-robot_cord.y;
