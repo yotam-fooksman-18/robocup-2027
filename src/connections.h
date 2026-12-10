@@ -32,6 +32,7 @@
 extern int court_width ;
 extern int court_length ;
 extern int goal_distance ;
+extern int goal_width;
 constexpr int sensors_offset_y = 60;
 constexpr int sensors_offset_x = 20;
 constexpr int ul_sensors_distance = 50;

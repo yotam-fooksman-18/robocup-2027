@@ -3,7 +3,7 @@
 #include<ul_alg.h>
 #include<SoftwareSerial.h>
 
-sensor ul_sensors[4] = {{DST0,DSR0,Serial1},{DST1,DSR1,Serial2},{DST2,DSR2,Serial3},{DST3,DSR3,Serial4}};
+sensor ul_sensors[4] = {{DST0,DSR0,Serial3},{DST1,DSR1,Serial1},{DST2,DSR2,Serial6},{DST3,DSR3,Serial7}};
 cord goal_cords= {court_width/2,100};
 int measures[4] = {0,0,0,0};
 void begin_ultrasonic(){
@@ -51,8 +51,8 @@ if(oldX>0 && oldY>0){
 
   int topy = measures[0] + ul_sensors_distance/2;
   int bottomy;
-  if (x> 400&& x<800){
-    //the rbot is in front od the goal
+  if (x>court_width/2 - goal_width/2 && x<court_width/2 + goal_width/2){
+    //the robot is in front of the goal
  bottomy =  goal_distance -(measures[2] + ul_sensors_distance/2);
   }else {
   bottomy =  court_length - (measures[2] + ul_sensors_distance/2);
@@ -84,6 +84,10 @@ if(oldX>0 && oldY>0){
 
 extern int change_dimentions(int num){
   int new_measure;
+    for (int i=0;i<4;i++){
+    measures[i]=measure_distance(ul_sensors[i]);
+  }
+  if (measures[0] <0 || measures[1] <0|| measures[2] <0 ||measures[3]<0 )return -1;
   switch(num){
     case 0:
       new_measure = measures[1] + measures[3] + ul_sensors_distance;

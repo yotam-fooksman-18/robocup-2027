@@ -47,7 +47,7 @@ void init_screen() {
   // 2) Init the screen and draw a border + text
   display.begin();
   // display.setI2CAddress(0x7A);   // use this if the scan found 0x3D
-
+display.setFontPosTop();
   display.firstPage();
   do {
     display.setFont(u8g2_font_6x12_tr);
@@ -115,7 +115,7 @@ int row_width = 128/size;
     lastPressed = pressed;
     delay(10);   // crude debounce
   }
-
+if (c == last_c && pressed != lastPressed) return;
  int selectedOption;
 if (c>0)selectedOption = c % size;
 else selectedOption = (size + (c % size)) % size;  // handle negative values
@@ -152,7 +152,7 @@ void ball_values(){
   mBL.stop();
   mFR.stop();
   mFL.stop();
-
+delay(500);
 while (digitalRead(PIN_SW)){
   ball = find_ball();
   display.firstPage();
@@ -176,14 +176,32 @@ void set_ul(int num){
   switch(num){
     case 0:
       Serial.println("Setting width");
-     court_width = change_dimentions(0);
+      int new_width = change_dimentions(0);
+      if (new_width > 0) {
+     court_width = new_width;
+      } else {
+        Serial.println("Invalid width measurement");
+      }
       break;
     case 1:
       Serial.println("Setting length");
+      int new_length = change_dimentions(1);
+      if (new_length > 0) {
+        court_length = new_length;
+      } else {
+        Serial.println("Invalid length measurement");
+      }
       court_length = change_dimentions(1);
       break;
     case 2:
-      Serial.println("Setting goal distance");
+          Serial.println("Setting goal distance");
+    int new_goal_distance = change_dimentions(2);
+      if (new_goal_distance > 0) {
+        goal_distance = new_goal_distance;
+      } else {
+        Serial.println("Invalid goal distance measurement");
+      }
+
       goal_distance = measures[2] + measures[0] + ul_sensors_distance;
       break;
   }
