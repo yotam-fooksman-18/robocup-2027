@@ -22,14 +22,14 @@ void drive_to_angle(int angle, cord robot_cord,int speed,int turn){
 }
 void drive_to_ball(int ball_dist, int ball_angle, cord robot_cord){
 if(ball_dist<200){
-    if(abs(ball_angle)<=135){
-        drive_to_angle(180,robot_cord,master_speed,0);
-    }else if (abs(ball_angle >80)){
-        drive_to_angle(-1*(ball_angle/abs(ball_angle)*135),robot_cord,master_speed,0);
-    }else if (abs(ball_angle)<45){
+    if(abs(ball_angle)<=45){
         drive_to_angle(ball_angle,robot_cord,master_speed,0);
+    }else if (abs(ball_angle )<80){
+        drive_to_angle(ball_angle+(ball_angle>=0 ? 1 : -1)*15,robot_cord,master_speed,0);
+    }else if (abs(ball_angle)<135){
+        drive_to_angle(180,robot_cord,master_speed,0);
 }else{
-    drive_to_angle(ball_angle+(ball_angle>=0 ? 1 : -1)*15 ,robot_cord,master_speed,0);
+    drive_to_angle( -1*(ball_angle/abs(ball_angle)*135),robot_cord,master_speed,0);
 }}
  else{
     if (abs(ball_angle)>90){

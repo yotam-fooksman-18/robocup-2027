@@ -29,9 +29,14 @@ void setup(){
   Wire1.begin();
   mcpBegin();
     if (!gyro.begin()) Serial.println(F("Gyro missing!"));
-   for (int i =49;i<57;i++){
-    pinMode(i,OUTPUT);
-   }
+pinMode(M1A, OUTPUT);
+pinMode(M1B, OUTPUT);
+pinMode(M2A, OUTPUT);
+pinMode(M2B, OUTPUT);
+pinMode(M3A, OUTPUT);
+pinMode(M3B, OUTPUT);
+pinMode(M4A, OUTPUT);
+pinMode(M4B, OUTPUT);
 begin_ultrasonic();
     init_screen();
 encoder_begin();

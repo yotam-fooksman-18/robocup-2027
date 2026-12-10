@@ -6,6 +6,7 @@
 #include"screen_manage.h"
 #include"Gyro.h"
 #include "find_ball.h"
+#include"motor.h"
 int menu_number = 1;
  uint8_t PIN_A  = 26;
  uint8_t PIN_B  = 27;
@@ -14,11 +15,12 @@ int8_t TRANSITIONS_PER_CLICK = 4;
 volatile int32_t count = 0;
 volatile int8_t  sub = 0;
 volatile uint8_t prev = 0;
+int last_c=0;
 option main_options[5] = {
-  {"calibrate gyro",     1, calibrate_gyro},
+  {"calib gyro",     1, calibrate_gyro},
   {"switch goals",       2, switch_goals},
   {"ball values",        3, ball_values},
-  {"Change ul distance", 4, change_ul_distance},
+  {"Change ul", 4, change_ul_distance},
   {"change mode", 5, change_mode}
 };
 
@@ -56,7 +58,7 @@ void init_screen() {
 void display_menu(option optionsP[],int size){
 for(int i = 0; i < size; i++){
     display.setCursor(0, 0); 
-    display.drawStr(0, 12*i, optionsP[i].name);
+    display.drawStr(0, 128/size*i, optionsP[i].name);
 }
 
 }
@@ -113,15 +115,20 @@ int row_width = 128/size;
     lastPressed = pressed;
     delay(10);   // crude debounce
   }
-  int selectedOption = c % (size * (c >= 0 ? 1 : -1));
+
+ int selectedOption;
+if (c>0)selectedOption = c % size;
+else selectedOption = (size + (c % size)) % size;  // handle negative values
     display.firstPage();
     do{
   display_menu(options,size);
           display.drawDisc(128-row_width,selectedOption * row_width + row_width / 2, row_width / 2, U8G2_DRAW_ALL);   
        }   while (display.nextPage());
+       last_c = c;
   if (just_pressed) {
     options[selectedOption].action();
   }
+  
 }
 
 
@@ -141,11 +148,16 @@ void switch_goals(){
 void ball_values(){
 
   Serial.println("Ball values...");
-while (!digitalRead(PIN_SW)){
+  mBR.stop();
+  mBL.stop();
+  mFR.stop();
+  mFL.stop();
+
+while (digitalRead(PIN_SW)){
+  ball = find_ball();
   display.firstPage();
 do{
-  ball = find_ball();
-   display.clearBuffer();
+  
   display.setCursor(0,0);
   display.print("dist: ");
   display.println(ball.distance);
@@ -172,7 +184,7 @@ void set_ul(int num){
       break;
     case 2:
       Serial.println("Setting goal distance");
-      goal_distance = measures[1];
+      goal_distance = measures[2] + measures[0] + ul_sensors_distance;
       break;
   }
 
@@ -192,9 +204,9 @@ void change_mode(){
      while (display.nextPage());
   delay(500); 
 menu_number = 1;
-
+count = 0;
 }
 void back(){
   menu_number = 1;
-
+count = 0;
 }

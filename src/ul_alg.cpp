@@ -32,9 +32,9 @@ cord send_cord(int oldX, int oldY){
     measures[i]=measure_distance(ul_sensors[i]);
   }
   int x,y;
+  if (measures[0] == -1 || measures[1] == -1 || measures[2] == -1 || measures[3] == -1){return { -1, -1 };}
 
 if(oldX>0 && oldY>0){
-  if (measures[0] == -1 || measures[1] == -1 || measures[2] == -1 || measures[3] == -1){return { -1, -1 };}
 
   int leftx = measures[3] + ul_sensors_distance/2;
   int rightx = court_width - (measures[1] + ul_sensors_distance/2);
@@ -49,13 +49,13 @@ if(oldX>0 && oldY>0){
     x = (leftx + rightx) / 2;
   }
 
-  int bottomy = measures[2] - ul_sensors_distance/2;
-  int topy;
+  int topy = measures[0] + ul_sensors_distance/2;
+  int bottomy;
   if (x> 400&& x<800){
     //the rbot is in front od the goal
- topy =  goal_distance -(measures[0] + ul_sensors_distance/2);
+ bottomy =  goal_distance -(measures[2] + ul_sensors_distance/2);
   }else {
-  topy =  court_length - (measures[0] + ul_sensors_distance/2);
+  bottomy =  court_length - (measures[2] + ul_sensors_distance/2);
   }
   if (abs(topy - bottomy) > 50) {
   if (abs(topy - oldY)<abs(bottomy - oldY)){
@@ -66,9 +66,14 @@ if(oldX>0 && oldY>0){
   else{
     y = (topy + bottomy) / 2;
   }
+
+}else{
+  y =  measures[2] - ul_sensors_distance/2;
+  x= measures[3] + ul_sensors_distance/2;
+// skips the flashy checks and tyhats okay becuse at the start ofthe game its likley that nothing is actully blocking the sensors and the robot is in the middle of the field so the first reading should be good enough
+}
   x -= sensors_offset_x;
   y -= sensors_offset_y;
-}
   if(x<0 || y<0 || x>court_width || y>court_length){
     return {-1,-1};
   }
