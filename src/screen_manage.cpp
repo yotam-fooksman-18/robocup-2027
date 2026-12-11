@@ -7,14 +7,16 @@
 #include"Gyro.h"
 #include "find_ball.h"
 #include"motor.h"
+#include"mcp.h"
 int menu_number = 1;
  uint8_t PIN_A  = 26;
  uint8_t PIN_B  = 27;
-uint8_t PIN_SW = 4;
+uint8_t PIN_SW = 3;
 int8_t TRANSITIONS_PER_CLICK = 4;
 volatile int32_t count = 0;
 volatile int8_t  sub = 0;
 volatile uint8_t prev = 0;
+bool needs_redraw = true;
 int last_c=0;
 option main_options[5] = {
   {"calib gyro",     1, calibrate_gyro},
@@ -55,13 +57,6 @@ display.setFontPosTop();
     display.drawStr(10, 20, "Done setup!");
   } while (display.nextPage());
 }
-void display_menu(option optionsP[],int size){
-for(int i = 0; i < size; i++){
-    display.setCursor(0, 0); 
-    display.drawStr(0, 128/size*i, optionsP[i].name);
-}
-
-}
 void onEncoder() {   // runs on every A/B change
   prev = ((prev << 2) | (digitalRead(PIN_A) << 1) | digitalRead(PIN_B)) & 0x0F;
   sub += table[prev];
@@ -79,57 +74,73 @@ void encoder_begin(){
   attachInterrupt(digitalPinToInterrupt(PIN_B), onEncoder, CHANGE);
 }
 
+void display_menu(option optionsP[], int size){
+  int row_h  = 128 / size;
+  int text_h = display.getMaxCharHeight();
+  for (int i = 0; i < size; i++){
+    display.drawStr(0, i * row_h + (row_h - text_h) / 2, optionsP[i].name);
+  }
+}
+
+// 3) update_screen: only runs the (slow) page loop when something changed.
 void update_screen(){
+  static int32_t lastCount   = 0;
+  static bool    lastPressed = false;
+
   int size;
   option *options;
-  switch(menu_number){
-    case 1:
-      options = main_options;
-      size = 5;// important for changing the menu size when switching between menus
-      break;
-    case 2:
-      options = ul_options;
-      size = 4; // important for changing the menu size when switching between menus
-      break;
-  default:
-  return;
+  switch (menu_number){
+    case 1: options = main_options; size = 5; break;
+    case 2: options = ul_options;   size = 4; break;
+    default: return;
   }
-int row_width = 128/size;
-
-  static int32_t lastCount = 0;
-  static bool lastPressed = false;
+  int row_h = 128 / size;
 
   noInterrupts();
   int32_t c = count;
   interrupts();
 
-  bool pressed = (digitalRead(PIN_SW) == LOW);
- bool just_pressed = pressed && !lastPressed;
-  if (c != lastCount) {
-    Serial.print(F("Count: "));
-    Serial.println(c);
-    lastCount = c;
-  }
-  if (pressed != lastPressed) {
+  // Button: edge detection stays outside the redraw check so presses are never missed.
+  bool pressed      = (mcpDigitalRead(PIN_SW) == LOW);
+  bool just_pressed = pressed && !lastPressed;
+  if (pressed != lastPressed){
     Serial.println(pressed ? F("Button pressed") : F("Button released"));
     lastPressed = pressed;
     delay(10);   // crude debounce
   }
-if (c == last_c && pressed != lastPressed) return;
- int selectedOption;
-if (c>0)selectedOption = c % size;
-else selectedOption = (size + (c % size)) % size;  // handle negative values
-    display.firstPage();
-    do{
-  display_menu(options,size);
-          display.drawDisc(128-row_width,selectedOption * row_width + row_width / 2, row_width / 2, U8G2_DRAW_ALL);   
-       }   while (display.nextPage());
-       last_c = c;
-  if (just_pressed) {
-    options[selectedOption].action();
+
+  // Encoder moved -> the selection marker has to move.
+  if (c != lastCount){
+    Serial.print(F("Count: "));
+    Serial.println(c);
+    lastCount = c;
+    needs_redraw = true;
   }
-  
+
+  int selected = ((c % size) + size) % size;   // wraps cleanly for negative counts
+
+  if (needs_redraw){
+    needs_redraw = false;
+    display.firstPage();
+    do {
+      display_menu(options, size);
+      display.drawDisc(128 - row_h, selected * row_h + row_h / 2, row_h / 2, U8G2_DRAW_ALL);
+    } while (display.nextPage());
+  }
+
+  if (just_pressed){
+    options[selected].action();
+    needs_redraw = true;   // the action may have changed the screen or the menu
+  }
 }
+
+// 4) Reset the encoder when entering the submenu (back() and change_mode() already do).
+
+
+
+
+
+
 
 
 
@@ -153,7 +164,7 @@ void ball_values(){
   mFR.stop();
   mFL.stop();
 delay(500);
-while (digitalRead(PIN_SW)){
+while (mcpDigitalRead(PIN_SW)){
   ball = find_ball();
   display.firstPage();
 do{
