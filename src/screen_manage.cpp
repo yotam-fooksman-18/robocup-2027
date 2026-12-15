@@ -32,7 +32,7 @@ option ul_options[4] = {
   {"set goal dist", 3, []{ set_ul(2); }},
   {"back",          4, back}
 };
- extern U8G2_SSD1327_WS_128X128_1_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
+ U8G2_SSD1327_WS_128X128_1_HW_I2C display(U8G2_R0, U8X8_PIN_NONE);
 void init_screen() {
  
 
@@ -67,7 +67,7 @@ void onEncoder() {   // runs on every A/B change
 void encoder_begin(){
     pinMode(PIN_A, INPUT_PULLUP);
   pinMode(PIN_B, INPUT_PULLUP);
-  pinMode(PIN_SW, INPUT_PULLUP);
+
 
   prev = (digitalRead(PIN_A) << 1) | digitalRead(PIN_B);
   attachInterrupt(digitalPinToInterrupt(PIN_A), onEncoder, CHANGE);
@@ -183,22 +183,22 @@ void change_ul_distance(){
 
 }
 void set_ul(int num){
-
+  int new_d;
   switch(num){
     case 0:
       Serial.println("Setting width");
-      int new_width = change_dimentions(0);
-      if (new_width > 0) {
-     court_width = new_width;
+      new_d = change_dimentions(0);
+      if (new_d > 0) {
+     court_width =       new_d;
       } else {
         Serial.println("Invalid width measurement");
       }
-      break;
+break;
     case 1:
       Serial.println("Setting length");
-      int new_length = change_dimentions(1);
-      if (new_length > 0) {
-        court_length = new_length;
+          new_d = change_dimentions(1);
+      if (      new_d > 0) {
+        court_length =  new_d;
       } else {
         Serial.println("Invalid length measurement");
       }
@@ -206,9 +206,9 @@ void set_ul(int num){
       break;
     case 2:
           Serial.println("Setting goal distance");
-    int new_goal_distance = change_dimentions(2);
-      if (new_goal_distance > 0) {
-        goal_distance = new_goal_distance;
+          new_d = change_dimentions(2);
+      if (new_d > 0) {
+        goal_distance =       new_d;
       } else {
         Serial.println("Invalid goal distance measurement");
       }

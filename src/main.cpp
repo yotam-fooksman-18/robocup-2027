@@ -15,10 +15,10 @@
 
 
 
- extern Motor mFR(49,50,0);
- extern Motor mFL(51,52,0);
- extern Motor mBR(53,54,0);
- extern Motor mBL(55,56,0);
+ extern Motor mFR(M1A,M1B,0);
+ extern Motor mFL(M2A,M2B,0);
+ extern Motor mBR(M3A,M3B,0);
+ extern Motor mBL(M4A,M4B,0);
 
 bool catch_ball = false;
 cord old_cord = {-1,-1};

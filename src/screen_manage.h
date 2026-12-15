@@ -1,6 +1,6 @@
 #pragma once
 #include<Arduino.h>
-
+#include <U8g2lib.h>
 struct option{
 const char *name; 
    int num;
@@ -24,5 +24,6 @@ void switch_goals();
 void change_mode();
 extern int menu_number;
 extern option main_options[5];
-extern option ul_options[4];
+
 extern int measures[4];
+ extern U8G2_SSD1327_WS_128X128_1_HW_I2C display;
