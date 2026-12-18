@@ -9,8 +9,8 @@
 #define DSR0 14
 #define DST1 0
 #define DSR1 1
-#define DST2 24  
-#define DSR2 25 
+#define DST2 25  
+#define DSR2 24
 #define DST3 28
 #define DSR3 29 
 #define REAp A12
@@ -29,6 +29,9 @@
 #define M3B 4
 #define M4A 9
 #define M4B 23
+#define PIN_A   26
+ #define PIN_B  27
+#define PIN_SW  3
 extern int court_width ;
 extern int court_length ;
 extern int goal_distance ;

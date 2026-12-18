@@ -40,7 +40,7 @@ pinMode(M4B, OUTPUT);
 begin_ultrasonic();
     init_screen();
 encoder_begin();
-
+setup_mcp();
 }
 void loop(){
   ball = find_ball();

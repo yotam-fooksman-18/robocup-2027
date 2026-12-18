@@ -1,14 +1,35 @@
 #include <Wire.h>
-
+#include<connections.h>
 #define MCP_ADDR 0x20
 
 // Register addresses (IOCON.BANK = 0, the default)
-#define IODIRA 0x00
-#define IODIRB 0x01
-#define GPPUB  0x0D
 #define GPIOA  0x12
 #define GPIOB  0x13
+#define IODIRA 0x00   // direction, port A   (1 = input, 0 = output)
+#define IODIRB 0x01   // direction, port B
+#define GPPUA  0x0C   // pull-ups, port A    (1 = pull-up on, inputs only)
+#define GPPUB  0x0D   // pull-ups, port B
 
+// Copies of the registers, so changing one pin doesn't disturb the others.
+// Start at the chip's power-on state: all inputs, no pull-ups.
+static uint8_t iodir[2] = {0xFF, 0xFF};
+static uint8_t gppu[2]  = {0x00, 0x00};
+
+void mcpPinMode(uint8_t pin, uint8_t mode) {
+  uint8_t port = pin / 8;            // 0 = port A, 1 = port B
+  uint8_t mask = 1 << (pin % 8);     // the one bit for this pin
+
+  if (mode == OUTPUT) iodir[port] &= ~mask;   // clear bit -> output
+  else                iodir[port] |=  mask;   // set bit   -> input
+
+  if (mode == INPUT_PULLUP) gppu[port] |=  mask;   // pull-up on
+  else                      gppu[port] &= ~mask;   // pull-up off
+
+  mcpWrite(port == 0 ? IODIRA : IODIRB, iodir[port]);
+  mcpWrite(port == 0 ? GPPUA  : GPPUB,  gppu[port]);
+}
+
+// Usage: setup_mcp() becomes one line per pin.
 void mcpWrite(uint8_t reg, uint8_t val) {
   Wire.beginTransmission(MCP_ADDR);
   Wire.write(reg);
@@ -26,17 +47,8 @@ uint8_t mcpRead(uint8_t reg) {
 
 void setup_mcp() {
 
+mcpPinMode(3, INPUT_PULLUP);  
 
-  mcpWrite(IODIRA, 0x00);  // port A: all outputs
-  mcpWrite(IODIRB, 0xFF);  // port B: all inputs
-  mcpWrite(GPPUB, 0xFF);   // port B: internal pull-ups on
-}
-static uint8_t mcpRead(uint8_t reg) {
-  Wire.beginTransmission(MCP_ADDR);
-  Wire.write(reg);
-  Wire.endTransmission();
-  Wire.requestFrom((uint8_t)MCP_ADDR, (uint8_t)1);
-  return Wire.read();
 }
 
 bool mcpDigitalRead(uint8_t pin) {

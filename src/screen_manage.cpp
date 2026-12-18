@@ -9,9 +9,7 @@
 #include"motor.h"
 #include"mcp.h"
 int menu_number = 1;
- uint8_t PIN_A  = 26;
- uint8_t PIN_B  = 27;
-uint8_t PIN_SW = 3;
+
 int8_t TRANSITIONS_PER_CLICK = 4;
 volatile int32_t count = 0;
 volatile int8_t  sub = 0;
@@ -180,6 +178,7 @@ display.print("angle: ");
 }
 void change_ul_distance(){
  menu_number = 2;
+ count =0;
 
 }
 void set_ul(int num){
@@ -202,7 +201,7 @@ break;
       } else {
         Serial.println("Invalid length measurement");
       }
-      court_length = change_dimentions(1);
+
       break;
     case 2:
           Serial.println("Setting goal distance");
@@ -212,8 +211,6 @@ break;
       } else {
         Serial.println("Invalid goal distance measurement");
       }
-
-      goal_distance = measures[2] + measures[0] + ul_sensors_distance;
       break;
   }
 

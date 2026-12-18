@@ -68,7 +68,7 @@ if(oldX>0 && oldY>0){
   }
 
 }else{
-  y =  measures[2] - ul_sensors_distance/2;
+  y = goal_distance - measures[2] + ul_sensors_distance/2;
   x= measures[3] + ul_sensors_distance/2;
 // skips the flashy checks and tyhats okay becuse at the start ofthe game its likley that nothing is actully blocking the sensors and the robot is in the middle of the field so the first reading should be good enough
 }
