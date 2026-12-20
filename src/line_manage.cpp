@@ -144,14 +144,10 @@ static LineInfo computeLine(const float v[N]) {
 
 // ------------------------------ תוכנית --------------------------------
 void setup() {
-  Serial.begin(115200);
-  I2C_BUS.begin();
-  I2C_BUS.setClock(400000);
-  sensorsInit();
-  Serial.println("c = התחלה/סיום כיול (הזיזי את הרובוט על ירוק ולבן), p = הדפסת ערכים");
+
 }
 
-void loop() {
+void loop_sensor() {
   sensorsUpdate();
 
   if (Serial.available()) {

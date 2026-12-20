@@ -4,7 +4,6 @@
 #include <Adafruit_Sensor.h>
 #include <Adafruit_BNO055.h>
 #include "motor.h"
-#include "mcp.h"
 #include "Gyro.h"
 #include "mcp.h"
 #include "connections.h"
