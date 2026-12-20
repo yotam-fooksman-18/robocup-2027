@@ -12,6 +12,7 @@
 #include "ul_alg.h"
 #include "driving_alg.h"
 #include "find_ball.h"
+#include"line_manage.h"
 
 
 
@@ -23,10 +24,15 @@
 bool catch_ball = false;
 cord old_cord = {-1,-1};
 void setup(){
+
+
+  sensorsInit();
+  Serial.println("c = התחלה/סיום כיול (הזיזי את הרובוט על ירוק ולבן), p = הדפסת ערכים");
   Serial.begin(115200);
   Wire1.setSDA(17);
   Wire1.setSCL(16);
   Wire1.begin();
+  Wire1.setClock(400000);
   mcpBegin();
     if (!gyro.begin()) Serial.println(F("Gyro missing!"));
 pinMode(M1A, OUTPUT);
@@ -44,6 +50,7 @@ setup_mcp();
 }
 void loop(){
   ball = find_ball();
+ loop_sensor();
   update_screen();
  //פונקציות מודל
  cord current_cord = send_cord(old_cord.x,old_cord.y);

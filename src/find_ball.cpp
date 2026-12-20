@@ -3,5 +3,5 @@
 #include<connections.h>
 ball_pos find_ball(){
 
-    return {20,300};//for now
+    return {300,20};//for now
 }
