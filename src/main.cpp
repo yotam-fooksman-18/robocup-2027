@@ -120,7 +120,7 @@ void loop(){
     connected = false;
     Serial.println("PEER LOST");
   }
-  if (p.ball_distnace<ball.distance)strike_mode = false;
+  if (p.ballDistance<ball.distance)strike_mode = false;
   else strike_mode = true;
 if (!strike_mode) drive_to_gate(current_cord);
 else if (!catch_ball) drive_to_ball(ball.distance,ball.angle,current_cord);
