@@ -12,7 +12,26 @@
 #include "driving_alg.h"
 #include "find_ball.h"
 #include"line_manage.h"
+#include <SPI.h>
+#include <RF24.h>
 
+RF24 radio(8, 7);
+const byte ADDR[6] = "ROBOT";
+
+struct __attribute__((packed)) Packet {
+  uint8_t magic;
+  uint8_t sequence;
+  int16_t posX, posY;
+  int16_t ballAngle;
+  uint16_t ballDistance;
+};  // 10 בייט
+
+Packet local = {0xA5, 0, 0, 0, 0, 65535};
+Packet peer;
+bool connected = false;
+uint8_t lastSeq = 0;
+uint32_t lastRx = 0, lastTx = 0;
+uint32_t sendInterval;
 
 
  extern Motor mFR(M1A,M1B,0);
@@ -22,6 +41,7 @@
 
 bool catch_ball = false;
 cord old_cord = {-1,-1};
+    Packet p;
 void setup(){
 
 
@@ -46,6 +66,37 @@ begin_ultrasonic();
     init_screen();
 encoder_begin();
 setup_mcp();
+  randomSeed(analogRead(A0));
+  sendInterval = 25 + random(0, 6);   // הבדל קטן בין הרובוטים נגד התנגשויות
+
+  if (!radio.begin()) { Serial.println("NRF24 FAIL"); while (1) {} }
+  radio.setChannel(76);
+  radio.setDataRate(RF24_1MBPS);
+  radio.setPALevel(RF24_PA_LOW);
+  radio.setRetries(3, 5);
+  radio.setPayloadSize(sizeof(Packet));
+  radio.openWritingPipe(ADDR);
+  radio.openReadingPipe(1, ADDR);
+  radio.startListening();
+}
+void receive() {
+  while (radio.available()) {
+
+    radio.read(&p, sizeof(p));
+    if (p.magic != 0xA5) continue;
+    if (connected && (int8_t)(p.sequence - lastSeq) <= 0) continue;
+    lastSeq = p.sequence;
+    peer = p;
+    lastRx = millis();
+    connected = true;
+  }
+}
+
+void send() {
+  local.sequence++;
+  radio.stopListening();
+  radio.write(&local, sizeof(local));
+  radio.startListening();
 }
 void loop(){
   ball = find_ball();
@@ -59,6 +110,18 @@ void loop(){
     //דריבלר
   }else catch_ball = false;
 //פה יש חישוב של תקשורת בין הרובוטים
+  if (millis() - lastTx >= sendInterval) {
+    lastTx = millis();
+    send();
+  }
+  receive();
+
+  if (connected && millis() - lastRx > 250) {
+    connected = false;
+    Serial.println("PEER LOST");
+  }
+  if (p.ball_distnace<ball.distance)strike_mode = false;
+  else strike_mode = true;
 if (!strike_mode) drive_to_gate(current_cord);
 else if (!catch_ball) drive_to_ball(ball.distance,ball.angle,current_cord);
 else ;//הבקעה וקיקר;-
@@ -73,4 +136,10 @@ else ;//הבקעה וקיקר;-
 
 old_cord = current_cord;
 }
+
+
+
+
+
+
 

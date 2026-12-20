@@ -147,7 +147,7 @@ void setup() {
 
 }
 
-void loop_sensor() {
+ball_pos loop_sensor() {
   sensorsUpdate();
 
   if (Serial.available()) {
@@ -174,14 +174,16 @@ void loop_sensor() {
 
     if (!L.found) {
       Serial.println("no line");
-    } else if (L.full) {
-      Serial.println("FULL ring on line");
-    } else {
+      return {-1,200};
+    }else {
       Serial.print("line at angle ");
       Serial.print(L.midAngle * 180.0f / PI, 1);
       Serial.print(" deg, dist ");
       Serial.print(L.dist, 2);
       Serial.println(" cm");
+      int angle = L.midAngle * 180.0f / PI;
+      if(angle>180)angle -=360;
+      return {L.dist,angle};
     }
   }
 }

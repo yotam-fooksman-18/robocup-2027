@@ -7,6 +7,8 @@
 #include "screen_manage.h"
 #include "line_manage.h"
 void drive_to_angle(int angle, cord robot_cord,int speed,int turn){
+  ball_pos line_pos =  loop_sensor();
+    if (abs(angle -line_pos.angle)<90 && line_pos.angle >181)return;
     int  wheelAngle [4]= {-135, -45, 45, 135};
   int out[4];
   int maxVal = 255;

@@ -49,13 +49,13 @@ if(oldX>0 && oldY>0){
     x = (leftx + rightx) / 2;
   }
 
-  int topy = measures[0] + ul_sensors_distance/2;
-  int bottomy;
+  int bottomy = measures[0] + ul_sensors_distance/2;
+  int topy;
   if (x>court_width/2 - goal_width/2 && x<court_width/2 + goal_width/2){
     //the robot is in front of the goal
- bottomy =  goal_distance -(measures[2] + ul_sensors_distance/2);
+ topy =  goal_distance -(measures[0] + ul_sensors_distance/2);
   }else {
-  bottomy =  court_length - (measures[2] + ul_sensors_distance/2);
+  topy =  court_length - (measures[0] + ul_sensors_distance/2);
   }
   if (abs(topy - bottomy) > 50) {
   if (abs(topy - oldY)<abs(bottomy - oldY)){
