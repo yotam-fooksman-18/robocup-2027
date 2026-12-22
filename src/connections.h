@@ -1,6 +1,6 @@
 #pragma once
 #include<Arduino.h>
-
+#include"motor.h"
 #define SDA0p  18
 #define SCL0p  19
 #define SDA1p  17
@@ -52,3 +52,4 @@ struct ball_pos{
     int angle;
 };
 extern ball_pos ball;
+
